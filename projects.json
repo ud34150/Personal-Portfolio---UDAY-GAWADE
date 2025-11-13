@@ -1,0 +1,46 @@
+// load projects from projects.json -> inject to #projects-grid
+async function loadProjects(){
+  try {
+    const res = await fetch('projects.json');
+    const data = await res.json();
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML = data.map(p => `
+      <div class="bg-white rounded-xl overflow-hidden shadow-md" data-aos="fade-up">
+        <img loading="lazy" src="${p.image}" alt="${p.title}" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">${p.title}</h3>
+          <p class="text-gray-600 mb-4">${p.desc}</p>
+          <div class="flex flex-wrap gap-2 mb-4">${p.tags.map(t=>`<span class="bg-gray-100 px-3 py-1 rounded-full text-sm">${t}</span>`).join('')}</div>
+          <a href="${p.link || '#'}" class="text-primary font-medium hover:underline">View Project →</a>
+        </div>
+      </div>`).join('');
+  } catch(e){
+    console.error('projects load failed', e);
+  }
+}
+document.addEventListener('DOMContentLoaded', loadProjects);[
+  {
+    "title": "Shortest Path Finder",
+    "desc": "Visualizer implementing Dijkstra's algorithm (React + Node).",
+    "tags": ["React","Node.js","Algorithms"],
+    "image": "images/project1.jpg",
+    "link": "#"
+  },
+  {
+    "title": "E-Commerce Website",
+    "desc": "Furniture & Beauty products store built with Vue + Firebase.",
+    "tags": ["Vue","Firebase","Tailwind"],
+    "image": "images/project2.jpg",
+    "link": "#"
+  },
+  {
+    "title": "Research: Keratoconus Detection",
+    "desc": "Hybrid ML framework for early detection of keratoconus.",
+    "tags": ["Python","ML","Medical"],
+    "image": "images/project3.jpg",
+    "link": "#"
+  }
+]
+
+
+
